@@ -174,6 +174,15 @@ def build_tail(bm):
         """])
 
 
+#Unchanged tail build to test if spawning, not offical art
+def build_food(bm):
+    voxels(bm, ["""
+        .##.
+        .##.
+        ..#.
+        ..o.
+        """])
+
 def build_floor(bm):
     voxels(bm, ["""
         ssst
@@ -191,7 +200,6 @@ def build_wall(bm):
         wwww
         """] * 3)
 
-
 PIECES = {  # the dragon kit; the game finds each mesh by these names
     "head": build_head,
     "straight": build_straight,
@@ -201,6 +209,9 @@ PIECES = {  # the dragon kit; the game finds each mesh by these names
 TILES = {  # one entry per kind in core/board.gd's TILES; a new kind is one builder and one line
     "floor": build_floor,
     "wall": build_wall,
+}
+COLLECTABLE = {
+    "food": build_food,
 }
 
 

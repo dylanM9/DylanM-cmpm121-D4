@@ -5,9 +5,7 @@ to learn where your project is headed. Replace each _italic prompt_.
 
 ## Target
 
-_One or two sentences: what is this creature, what does it eat, where does it live,
-and what should playing feel like?_
-Our character is a pizza rat (a rat who eats pizza), when they eat the pizza they're tail grows. It lives in the NYC Subway and we'll see how playing feels like. 
+_Our character is a pizza rat (a rat who eats pizza), when they eat the pizza they're tail grows. It lives in the NYC Subway and we'll see how playing feels like._
 
 ## Menu choices
 
