@@ -24,6 +24,8 @@ func _ready() -> void:
 	meshes = Stage.load_kit()
 	_build_stage()
 	_draw_dragon()
+	food.mesh = meshes["food"]
+	add_child(food)
 	_draw_food()
 
 
@@ -40,6 +42,7 @@ func _process(delta: float) -> void:
 		_clock -= TICK_SECONDS
 		session.tick()
 		_draw_dragon()
+		_draw_food()
 	_follow(delta)
 
 

@@ -10,14 +10,14 @@ const FOOD_GROWTH = 2
 
 var board: Board
 var dragon: Dragon
-var food: Vector2i
+var food: Vector2i = Vector2i(-1, -1)
 var random := RandomNumberGenerator.new()
 
 
 func _init(grid_size: Vector2i) -> void:
 	board = Board.bordered(grid_size)
 	dragon = Dragon.new(grid_size)
-	random.seed = 23
+	random.seed = 121
 	food_spawn()
 
 
@@ -39,8 +39,8 @@ func food_spawn() -> void:
 func tick() -> void:
 	var last_tail: Vector2i = dragon.body.back()
 	dragon.tick()
-	food_spawn()
 	if dragon.body[0] == food:
-		dragon.body.append(last_tail)
+		for n in range(FOOD_GROWTH):
+			dragon.body.append(last_tail)
 		eat.emit()
 		food_spawn()
