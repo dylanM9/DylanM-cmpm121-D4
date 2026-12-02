@@ -15,6 +15,7 @@ const DIRECTIONS := {
 var session := Session.new(GRID)
 var meshes := {}  # kit piece name -> Mesh, shared by everything that shows it (Flyweight)
 var segments: Array[MeshInstance3D] = []
+var food := MeshInstance3D.new()
 var camera := Camera3D.new()
 var _clock := 0.0
 
@@ -23,6 +24,7 @@ func _ready() -> void:
 	meshes = Stage.load_kit()
 	_build_stage()
 	_draw_dragon()
+	_draw_food()
 
 
 ## Input arrives as events, so even a tap shorter than one frame is never missed.
@@ -71,6 +73,12 @@ func _draw_dragon() -> void:
 		segment.mesh = meshes[Kit.Piece.keys()[placed[i][0]].to_lower()]
 		segment.position = _center(cell)
 		segment.rotation.y = placed[i][1] * PI / 2
+
+
+func _draw_food() -> void:
+	food.visible = session.food != Vector2i(-1, -1)
+	if food.visible:
+		food.position = _center(session.food)
 
 
 func _center(cell: Vector2i) -> Vector3:
