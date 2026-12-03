@@ -91,6 +91,7 @@ def make_materials():
     PALETTE.update({
         "&": pbr_material("crust", "#654c07", metallic=0.0, roughness=1.0),
         "c": pbr_material("cheese", "#ffc016", metallic=0.0, roughness=0.5),
+        "$": pbr_material("pepperoni", "#fc0303", metallic=0.0, roughness=0.5),
 
         "#": pbr_material("Fur", "#5b5b5b", metallic=0.0, roughness=1.0),
         "p": pbr_material("skin", "#ffb4b4", metallic=0.0, roughness=1.0),
@@ -129,7 +130,7 @@ def voxels(bm, layers, below_ground=0):
 
 def build_head(bm):
     voxels(bm, ["""
-        ..p.
+        .pp.
         .##.
         .##.
         .##.
@@ -148,27 +149,27 @@ def build_head(bm):
 
 def build_straight(bm):
     voxels(bm, ["""
-        ..p.
-        ..p.
-        ..p.
-        ..p.
+        .pp.
+        .pp.
+        .pp.
+        .pp.
         """])
 
 
 def build_turn(bm):
     voxels(bm, ["""
         ....
-        ....
-        ..pp
-        ..p.
+        .ppp
+        .ppp
+        .pp.
         """])
 
 
 def build_tail(bm):
     voxels(bm, ["""
-        ..p.
-        ..p.
-        ..p.
+        .pp.
+        .pp.
+        .oo.
         ....
         """])
 
@@ -178,7 +179,7 @@ def build_food(bm):
     voxels(bm, ["""
         .&&.
         &cc&
-        .cc.
+        .$c.
         ..c.
         """])
 

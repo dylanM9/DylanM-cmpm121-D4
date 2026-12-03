@@ -15,6 +15,7 @@ Two items from two different groups (see the D4 guide's "The menu" tab).
 | --- | --- | --- |
 | _Levels in text files_ | _Language_ | _There will be at least 2 different maps a player can navigate between and play_ |
 | _Powerup_ | _Systems_ | _Three different flavors of pizza that each give your character a different ability, butilt off of a common interface_ |
+| _Enhanced models_ | _Bonus_ | _Add some wacky cool totally tubular low-poly 3D models to spice up the visuals. Hell yeah! Also, Adam said this is cool during 4pm seciton on 12/3/26, so I hope he's cool with this :D_ |
 
 ## Words we use
 
