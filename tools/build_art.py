@@ -98,9 +98,9 @@ def make_materials():
         "*": pbr_material("Gold", "#f2bf3a", metallic=1.0, roughness=0.3),
         "e": pbr_material("Eye", "#000000", metallic=0.0, roughness=0.0),
         "o": pbr_material("Ember", "#ff6a1a", emission="#ff4a08", strength=3.0),
-        "s": pbr_material("Stone", "#9e9883", roughness=0.85),
-        "t": pbr_material("Moss", "#6f8558", roughness=0.9),
-        "w": pbr_material("Brick", "#6b4d3d", roughness=0.9),
+        "s": pbr_material("Stone", "#454a42", roughness=0.85),
+        "t": pbr_material("Moss", "#3d4d2d", roughness=0.9),
+        "w": pbr_material("Brick", "#4a352a", roughness=0.9),
     })
 
 
@@ -185,19 +185,19 @@ def build_food(bm):
 
 def build_floor(bm):
     voxels(bm, ["""
-        tttt
-        ssst
+        tstt
         ssst
         tsst
+        ttst
         """], below_ground=1)
 
 
 def build_wall(bm):
     voxels(bm, ["""
+        wssw
         ssss
         ssss
-        ssss
-        ssss
+        wssw
         """] * 4)
 
 PIECES = {  # the dragon kit; the game finds each mesh by these names
