@@ -12,7 +12,8 @@ var board: Board
 var dragon: Dragon
 var food: Vector2i = Vector2i(-1, -1)
 var random := RandomNumberGenerator.new()
-var player_alive:= true
+var player_alive := true
+
 
 func _init(grid_size: Vector2i) -> void:
 	board = Board.bordered(grid_size)

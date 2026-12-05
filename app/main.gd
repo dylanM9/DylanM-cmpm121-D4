@@ -31,7 +31,6 @@ func _ready() -> void:
 
 ## Input arrives as events, so even a tap shorter than one frame is never missed.
 func _unhandled_input(event: InputEvent) -> void:
-
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_R and not session.player_alive:
 			session = Session.new(GRID)
