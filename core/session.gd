@@ -12,7 +12,7 @@ var board: Board
 var dragon: Dragon
 var food: Vector2i = Vector2i(-1, -1)
 var random := RandomNumberGenerator.new()
-
+var player_alive:= true
 
 func _init(grid_size: Vector2i) -> void:
 	board = Board.bordered(grid_size)
@@ -37,6 +37,7 @@ func food_spawn() -> void:
 ## own body and with solid tiles (board.is_solid). Each needs the dragon and something
 ## else, which is why they go here rather than in Dragon.tick.
 func tick() -> void:
+	var prev_body := dragon.body.duplicate()
 	var last_tail: Vector2i = dragon.body.back()
 	dragon.tick()
 	if dragon.body[0] == food:
@@ -44,3 +45,7 @@ func tick() -> void:
 			dragon.body.append(last_tail)
 		eat.emit()
 		food_spawn()
+	if board.is_solid(dragon.body[0]) or dragon.body[0] in dragon.body.slice(1):
+		player_alive = false
+		dragon.body = prev_body
+		return
