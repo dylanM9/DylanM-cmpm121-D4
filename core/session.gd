@@ -13,6 +13,7 @@ var dragon: Dragon
 var food: Vector2i = Vector2i(-1, -1)
 var random := RandomNumberGenerator.new()
 var player_alive := true
+var game_start := false
 
 
 func _init(grid_size: Vector2i) -> void:

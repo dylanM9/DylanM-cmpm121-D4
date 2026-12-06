@@ -34,6 +34,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_R and not session.player_alive:
 			session = Session.new(GRID)
+			session.game_start = false
 			_draw_dragon()
 			_draw_food()
 			return
@@ -41,10 +42,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	for action in DIRECTIONS:
 		if event.is_action_pressed(action):
 			session.dragon.turn(DIRECTIONS[action])
+			session.game_start = true
 
 
 func _process(delta: float) -> void:
-	if session.player_alive:
+	if session.player_alive and session.game_start:
 		_clock += delta
 	while _clock >= TICK_SECONDS:
 		_clock -= TICK_SECONDS
