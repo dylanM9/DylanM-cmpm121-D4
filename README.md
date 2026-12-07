@@ -1,13 +1,12 @@
 # D4 dev starter (proof of concept)
 
-A voxel dragon on a grid, snake rules: Godot and Blender, driven from text, with the same task
-habits as D3. The dragon moves and turns; food, growth, and collisions are yours to add,
-in `core/session.gd`.
+A snake like game about a rat eating pizza as it tail grows. As with traditional snake bumping tail or walls ends your game.
+
+[Play the game](https://dylanm9.github.io/DylanM-cmpm121-D4/)
 
 | You want to | Run | What happens |
 | --- | --- | --- |
 | Get the tools | `deno task setup` | Downloads pinned Godot 4.7.2 and only its web export template into `.tools/` |
-| Make the art | `deno task art` | Runs `tools/build_art.py` with Blender as a Python library (`bpy`), writes `art/dragon_kit.glb` and `art/dragon_kit.blend` |
 | Make the art on an Intel Mac | `deno task art:lts` | Same script, Blender 4.5 LTS |
 | Check this computer | `deno task doctor` | Tries every step and prints a report to paste into Canvas |
 | See the kit in the game's lighting | `deno task kit` | Every piece in a row, plus a sample dragon bending through turns |
@@ -17,13 +16,6 @@ in `core/session.gd`.
 | Check before commit | `deno task ci` | Boundary check, format check, lint, import, tests, web export into `dist/` |
 | Check that `core/` stays engine-free | `deno task boundary` | Fails if a `core/` script extends a node or uses input, the scene tree, or the screen |
 | See the web build | `deno task preview` | Serves `dist/` locally |
-
-Once, before your first push: in your repository's **Settings > Pages**, set **Source** to
-**GitHub Actions** (a repository made from a template does not inherit this). Then every
-push to `main` runs `.github/workflows/deploy.yml`: the same `deno task ci` on GitHub, and a
-deploy of `dist/` to Pages. The optional review bot
-(`.github/workflows/review-bot.yml`, guided by `REVIEWBOT.md`) comments on each push
-once you set it up; until then it shows a red X that says nothing about your code.
 
 ## Editor
 
@@ -39,6 +31,10 @@ Open this folder in VS Code and accept the recommended extensions
   pieces out in rows (dragon pieces, then tile kinds) just for viewers like this; the
   game uses only each piece's mesh, so the layout never affects play.
 - **Deno:** for the TypeScript in `scripts/`.
+
+## Note on `deno task art`
+
+While you can run this command it is not reccomended for our game. We have hand modeled assets by Dylan McDerrmot but also left the voxel system is place for flexibilty. It you run `deno task art` it will remove the hand made models so only do so if you hope to bring a lower poly look to the game.
 
 ### Blender's own window (optional)
 
@@ -60,12 +56,11 @@ in the code, so later changes to `build_art.py` stop reaching it and reviewers c
 your edits in a diff. Do not run `deno task art` afterwards unless you mean to go back
 to the code's kit. The docstring at the top of `build_art.py` repeats these steps.
 
-`Cmd/Ctrl+Shift+B` runs `deno task ci`.
+`Cmd/Ctrl+Shift+B` runs `deno task ci`
 
 ## Layout
 
-- `DESIGN.md`: your target, your two menu choices, and the words your project uses. Your
-  partner and the optional review bot read it to learn where you are headed.
+- `DESIGN.md`: your target, your two menu choices, and the words your project uses. A file documenting choices throughout project (not currently up to date). Menu items where an assinment specfications of optional feature (2 required) to impliment in game. 
 
 - `project.godot`, `main.tscn`, `export_presets.cfg`: Godot's own config, plain text, editable by hand.
   `project.godot` is Godot's project settings file (INI-like: `[section]` and `key=value`). It
@@ -89,13 +84,6 @@ to the code's kit. The docstring at the top of `build_art.py` repeats these step
 - `scripts/godot.ts`: finds Godot, and fails the task when Godot prints script errors.
 - `scripts/check-boundary.ts`: the `core/` boundary gate (`deno task boundary`, part of `ci`).
 - `scripts/blender.ts`: finds the Blender app and opens a `.blend` in it.
-
-## Where this can go
-
-The voxel art and plain rules are a starting point. The course staff keep a fully
-realized version with every optional requirement implemented, glowing PBR art from
-the same `build_art.py` structure, and effects driven by game events:
-https://github.com/rndmcnlly/ember-dragon. Read it for ideas; AGENTS.md says more.
 
 ## Why `scripts/godot.ts` is strict
 

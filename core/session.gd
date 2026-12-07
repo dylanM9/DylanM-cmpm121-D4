@@ -12,6 +12,7 @@ var board: Board
 var dragon: Dragon
 var food: Vector2i = Vector2i(-1, -1)
 var random := RandomNumberGenerator.new()
+var score := 0
 var player_alive := true
 var game_start := false
 
@@ -43,6 +44,7 @@ func tick() -> void:
 	var last_tail: Vector2i = dragon.body.back()
 	dragon.tick()
 	if dragon.body[0] == food:
+		score += 1
 		for n in range(FOOD_GROWTH):
 			dragon.body.append(last_tail)
 		eat.emit()

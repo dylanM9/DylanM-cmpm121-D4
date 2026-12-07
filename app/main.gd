@@ -16,6 +16,7 @@ var session := Session.new(GRID)
 var meshes := {}  # kit piece name -> Mesh, shared by everything that shows it (Flyweight)
 var segments: Array[MeshInstance3D] = []
 var food := MeshInstance3D.new()
+var score := Label.new()
 var camera := Camera3D.new()
 var _clock := 0.0
 
@@ -27,6 +28,12 @@ func _ready() -> void:
 	food.mesh = meshes["food"]
 	add_child(food)
 	_draw_food()
+
+	var hud := CanvasLayer.new()
+	add_child(hud)
+	hud.add_child(score)
+	score.position = Vector2(20, 20)
+	score.add_theme_font_size_override("font_size", 28)
 
 
 ## Input arrives as events, so even a tap shorter than one frame is never missed.
@@ -53,6 +60,7 @@ func _process(delta: float) -> void:
 		session.tick()
 		_draw_dragon()
 		_draw_food()
+		score.text = "Score: %d" % session.score 
 	_follow(delta)
 
 
