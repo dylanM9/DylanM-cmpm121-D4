@@ -60,7 +60,7 @@ func _process(delta: float) -> void:
 		session.tick()
 		_draw_dragon()
 		_draw_food()
-		score.text = "Score: %d" % session.score 
+		score.text = "Score: %d" % session.score
 	_follow(delta)
 
 
