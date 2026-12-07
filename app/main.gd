@@ -34,6 +34,7 @@ func _ready() -> void:
 	hud.add_child(score)
 	score.position = Vector2(20, 20)
 	score.add_theme_font_size_override("font_size", 28)
+	score.text = "Score: %d" % session.score
 
 
 ## Input arrives as events, so even a tap shorter than one frame is never missed.
